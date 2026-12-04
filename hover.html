@@ -1,0 +1,459 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Amazon Store</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: #e3e6e6;
+}
+
+/* NAVBAR */
+.navbar {
+    background: #131921;
+    color: white;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 15px 25px;
+    gap: 15px;
+}
+
+.logo {
+    font-size: 27px;
+    font-weight: bold;
+    color: white;
+}
+
+.logo span {
+    color: #ff9900;
+}
+
+.search {
+    display: flex;
+    flex: 1;
+    max-width: 600px;
+}
+
+.search input {
+    width: 100%;
+    padding: 12px;
+    border: none;
+    outline: none;
+}
+
+.search button {
+    background: #febd69;
+    border: none;
+    padding: 12px 20px;
+    cursor: pointer;
+}
+
+.nav-links {
+    display: flex;
+    gap: 20px;
+}
+
+.nav-links a {
+    color: white;
+    text-decoration: none;
+    font-size: 14px;
+    transition: 0.3s;
+}
+
+.nav-links a:hover {
+    color: #febd69;
+}
+
+.cart {
+    font-weight: bold;
+    white-space: nowrap;
+}
+
+/* MENU */
+.menu {
+    background: #232f3e;
+    padding: 13px 20px;
+}
+
+.menu a {
+    color: white;
+    text-decoration: none;
+    margin-right: 25px;
+    font-size: 14px;
+}
+
+.menu a:hover {
+    color: #febd69;
+}
+
+/* BANNER */
+.banner {
+    height: 300px;
+    background:
+    linear-gradient(rgba(0,0,0,.2), rgba(0,0,0,.3)),
+    url("https://images.unsplash.com/photo-1441986300917-64674bd600d8?w=1400")
+    center/cover;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    color: white;
+}
+
+.banner h1 {
+    font-size: 40px;
+}
+
+.banner p {
+    margin-top: 12px;
+    font-size: 18px;
+}
+
+/* CATEGORIES */
+.categories {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 20px;
+    padding: 30px;
+}
+
+.category {
+    background: white;
+    padding: 20px;
+    width: 180px;
+    text-align: center;
+    transition: 0.3s;
+}
+
+.category:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 5px 15px #aaa;
+}
+
+.category img {
+    width: 100%;
+    height: 120px;
+    object-fit: cover;
+}
+
+.category h3 {
+    margin-top: 12px;
+}
+
+/* PRODUCTS */
+.section-title {
+    padding: 20px 30px 0;
+    font-size: 25px;
+}
+
+.products {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 20px;
+    padding: 25px 30px;
+}
+
+.product {
+    background: white;
+    padding: 18px;
+    text-align: center;
+    transition: 0.3s;
+}
+
+.product:hover {
+    transform: translateY(-7px);
+    box-shadow: 0 5px 15px #aaa;
+}
+
+.product img {
+    width: 100%;
+    height: 190px;
+    object-fit: contain;
+    transition: 0.4s;
+}
+
+.product:hover img {
+    transform: scale(1.06);
+}
+
+.product h3 {
+    margin: 12px 0;
+}
+
+.price {
+    color: #b12704;
+    font-size: 20px;
+    font-weight: bold;
+}
+
+.product button {
+    background: #ffd814;
+    border: none;
+    padding: 11px 20px;
+    border-radius: 20px;
+    margin-top: 15px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.product button:hover {
+    background: #f3a847;
+}
+
+/* FOOTER */
+footer {
+    background: #131921;
+    color: white;
+    text-align: center;
+    padding: 30px;
+}
+
+/* RESPONSIVE */
+@media screen and (max-width: 768px) {
+
+    .navbar {
+        flex-wrap: wrap;
+    }
+
+    .search {
+        order: 3;
+        flex-basis: 100%;
+    }
+
+    .nav-links {
+        gap: 10px;
+    }
+
+    .banner {
+        height: 220px;
+    }
+
+    .banner h1 {
+        font-size: 28px;
+    }
+
+    .products {
+        grid-template-columns: repeat(2, 1fr);
+        padding: 15px;
+        gap: 12px;
+    }
+
+    .menu {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 12px;
+    }
+
+    .menu a {
+        margin: 0;
+    }
+}
+
+@media screen and (max-width: 400px) {
+    .products {
+        grid-template-columns: 1fr;
+    }
+
+    .nav-links {
+        font-size: 12px;
+    }
+
+    .categories {
+        padding: 15px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<!-- NAVBAR -->
+<header class="navbar">
+
+    <div class="logo">amazon<span>.</span></div>
+
+    <div class="search">
+        <input type="text" id="searchInput"
+        placeholder="Search products...">
+
+        <button onclick="searchProducts()">🔍</button>
+    </div>
+
+    <div class="nav-links">
+        <a href="#">Account</a>
+        <a href="#">Orders</a>
+    </div>
+
+    <div class="cart">
+        🛒 Cart: <span id="cartCount">0</span>
+    </div>
+
+</header>
+
+<!-- MENU -->
+<nav class="menu">
+    <a href="#">All</a>
+    <a href="#categories">Categories</a>
+    <a href="#products">Products</a>
+    <a href="#footer">Contact</a>
+</nav>
+
+<!-- BANNER -->
+<section class="banner">
+    <div>
+        <h1>Welcome to Our Store</h1>
+        <p>Discover Amazing Products & Great Deals</p>
+    </div>
+</section>
+
+<!-- CATEGORIES -->
+<h2 class="section-title" id="categories">
+    Shop By Categories
+</h2>
+
+<section class="categories">
+
+    <div class="category">
+        <img src="https://images.unsplash.com/photo-1505740420928-5e560c06d30e?w=400" alt="Headphones">
+        <h3>Electronics</h3>
+    </div>
+
+    <div class="category">
+        <img src="https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=400" alt="Shoes">
+        <h3>Fashion</h3>
+    </div>
+
+    <div class="category">
+        <img src="https://images.unsplash.com/photo-1523275335684-37898b6baf30?w=400" alt="Watch">
+        <h3>Watches</h3>
+    </div>
+
+    <div class="category">
+        <img src="https://images.unsplash.com/photo-1548036328-c9fa89d128fa?w=400" alt="Bag">
+        <h3>Bags</h3>
+    </div>
+
+</section>
+
+<!-- PRODUCTS -->
+<h2 class="section-title" id="products">
+    Popular Products
+</h2>
+
+<section class="products">
+
+    <div class="product">
+        <img src="https://images.unsplash.com/photo-1505740420928-5e560c06d30e?w=500" alt="Headphones">
+        <h3>Wireless Headphones</h3>
+        <p class="price">Rs. 4,500</p>
+        <button onclick="addToCart()">Add to Cart</button>
+    </div>
+
+    <div class="product">
+        <img src="https://images.unsplash.com/photo-1523275335684-37898b6baf30?w=500" alt="Watch">
+        <h3>Classic Watch</h3>
+        <p class="price">Rs. 3,200</p>
+        <button onclick="addToCart()">Add to Cart</button>
+    </div>
+
+    <div class="product">
+        <img src="https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=500" alt="Shoes">
+        <h3>Sports Shoes</h3>
+        <p class="price">Rs. 5,000</p>
+        <button onclick="addToCart()">Add to Cart</button>
+    </div>
+
+    <div class="product">
+        <img src="https://images.unsplash.com/photo-1548036328-c9fa89d128fa?w=500" alt="Bag">
+        <h3>Fashion Bag</h3>
+        <p class="price">Rs. 2,800</p>
+        <button onclick="addToCart()">Add to Cart</button>
+    </div>
+
+    <div class="product">
+        <img src="https://images.unsplash.com/photo-1526170375885-4d8ecf77b99f?w=500" alt="Camera">
+        <h3>Digital Camera</h3>
+        <p class="price">Rs. 15,000</p>
+        <button onclick="addToCart()">Add to Cart</button>
+    </div>
+
+    <div class="product">
+        <img src="https://images.unsplash.com/photo-1546868871-7041f2a55e12?w=500" alt="Smart Watch">
+        <h3>Smart Watch</h3>
+        <p class="price">Rs. 6,500</p>
+        <button onclick="addToCart()">Add to Cart</button>
+    </div>
+
+    <div class="product">
+        <img src="https://images.unsplash.com/photo-1526170375885-4d8ecf77b99f?w=500" alt="Camera">
+        <h3>Photo Camera</h3>
+        <p class="price">Rs. 12,000</p>
+        <button onclick="addToCart()">Add to Cart</button>
+    </div>
+
+    <div class="product">
+        <img src="https://images.unsplash.com/photo-1523275335684-37898b6baf30?w=500" alt="Watch">
+        <h3>Premium Watch</h3>
+        <p class="price">Rs. 7,000</p>
+        <button onclick="addToCart()">Add to Cart</button>
+    </div>
+
+</section>
+
+<!-- FOOTER -->
+<footer id="footer">
+    <h2>amazon.</h2>
+    <p>Online Shopping Store</p>
+    <p>© 2026 All Rights Reserved</p>
+
+</footer>
+
+<script>
+
+// CART COUNTER
+let count = 0;
+
+function addToCart() {
+    count++;
+    document.getElementById("cartCount").innerText = count;
+}
+
+// PRODUCT SEARCH
+function searchProducts() {
+
+    let input = document.getElementById("searchInput")
+    .value.toLowerCase();
+
+    let products = document.querySelectorAll(".product");
+
+    products.forEach(function(product) {
+
+        let name = product.querySelector("h3")
+        .innerText.toLowerCase();
+
+        if(name.includes(input)) {
+            product.style.display = "block";
+        } else {
+            product.style.display = "none";
+        }
+
+    });
+}
+
+</script>
+
+</body>
+</html>
